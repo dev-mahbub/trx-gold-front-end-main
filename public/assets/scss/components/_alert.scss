@@ -1,0 +1,88 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  Alerts Styles
+/*----------------------------------------*/
+#customAlert {
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    opacity: 1;
+    visibility: visible;
+}
+  
+#customAlert.hide {
+    opacity: 0;
+    visibility: hidden;
+}  
+.rock-alert {
+    background-color: rgba($white, $alpha: 0.1);
+    .alert-content-inner {
+        @include flexbox();
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 10px;
+        .alert-content {
+            @include flexbox();
+            align-items: center;
+            gap: 10px;
+            .icon {
+                width: 45px;
+                height: 45px;
+                display: inline-block;
+                background-color: var(--td-primary);
+                color: var(--td-white);
+                @include border-radius(50%);
+                flex: 0 0 auto;
+                line-height: 40px;
+                text-align: center;
+            }
+            strong {
+                font-size: 14px;
+                font-weight: 500;
+            }
+        }
+        .alert-btn-groupe {
+            .site-btn {
+                height: 34px;
+                padding: 0 14px;
+                font-size: 12px;    
+            }
+        }
+    }
+}
+.alert {
+    &.alert-table {
+        background: rgba($white, $alpha: 0.08);
+        border: 1px solid rgba($white, $alpha: 0.1);
+        color: var(--td-white);
+        font-size: 14px;
+        padding: 14px;
+    }
+}
+
+.rock-alert-mobile {
+	background: rgba($white, $alpha: 0.1);;
+	border-bottom: 1px solid #FFA336;
+	backdrop-filter: blur(22px);
+	@include border-radius(20px);
+	padding: 7px 12px;
+	.alert-content-inner {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px 12px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        width: 100%;
+        .alert-content {
+            @include flexbox();
+            align-items:center;
+            gap: 10px;
+            strong {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--td-white);
+            }
+        }
+        
+	}
+}

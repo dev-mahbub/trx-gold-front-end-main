@@ -1,0 +1,54 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* Add Money
+/*----------------------------------------*/
+.rock-add-mony-wrapper {
+  .rock-input-btn-wrap {
+    margin-top: 60px;
+    @media #{$xs,$sm} {
+      margin-top: 30px;
+    }
+    @media #{$xs} {
+      flex-direction: column;
+    }
+  }
+}
+.rock-add-mony-details {
+  >.title {
+    color: var(--td-white);
+    margin-bottom: 20px;
+    font-size: 16px;
+    @media #{$xs} {
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+  }
+}
+.rock-add-mony-list {
+  border: 1px dashed rgba($white, $alpha: 0.1);
+  @include border-radius(12px);
+  overflow: hidden;
+  ul {
+    li {
+      @include flexbox();
+      align-items: center;
+      gap: 5px 5px;
+      justify-content: space-between;
+      padding: 21px 30px;
+      list-style: none;
+      &:not(:last-child) {
+        border: 1px dashed rgba($white, $alpha: 0.1);
+      }
+      @media #{$xxs} {
+        padding: 15px 15px;
+      }
+      .title,
+      .info {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--td-white);
+      }
+    }
+  }
+}

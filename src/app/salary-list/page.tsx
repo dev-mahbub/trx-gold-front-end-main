@@ -1,0 +1,27 @@
+"use client";
+import MetaData from "@/hooks/useMetaData";
+import Wrapper from "@/layout/DefaultWrapper";
+import ProtectedRoute from "@/layout/ProtectedRoute";
+import React from "react";
+import WorkerSalaryList from "@/components/pages/salary-list/WorkerSalaryList";
+import WorkerPermission from "@/layout/WorkerPermission";
+
+const SalaryList = () => {
+  return (
+    <ProtectedRoute>
+      <WorkerPermission>
+        <MetaData pageTitle="Worker Salary|| Dashboard">
+          <div className="rock-dashboard-bg">
+            <div className="page-wrapper">
+              <Wrapper>
+                <WorkerSalaryList />
+              </Wrapper>
+            </div>
+          </div>
+        </MetaData>
+      </WorkerPermission>
+    </ProtectedRoute>
+  );
+};
+
+export default SalaryList;

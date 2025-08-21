@@ -1,0 +1,248 @@
+import Image from "next/image";
+import Link from "next/link";
+import React, { useEffect } from "react";
+import cardShape from "../../../../../public/assets/images/rock-shapes/card-shape.png";
+import accBalance from "../../../../../public/assets/images/bg/ac-balance-bg.png";
+import { useDashboardSummaryQuery } from "@/redux/features/common/commonApi";
+import { useAppSelector } from "@/redux/hooks";
+import { currentLoginUserInfo } from "@/redux/slices/userInfoSlice";
+import DollarBagWhite from "@/svg/DollarBagWhite";
+import DollarBagBlack from "@/svg/DollarBagBlack";
+import WithdrawIconWhite from "@/svg/WithdrawIconWhite";
+import DepositWhiteIcon from "@/svg/DepositWhiteIcon";
+import useGlobalContext from "@/hooks/use-context";
+import MoneyBag from "@/svg/MoneyBag";
+import { setLocaleString } from "@/lib/utils/localeString";
+import TransectionIcon from "@/svg/TransectionIcon";
+import PendingWithdrawWhite from "@/svg/PendingWithdrawWhite";
+import PendingDepositWhite from "@/svg/PendingDepositWhite";
+import DepositCountWhite from "@/svg/DepositCountWhite";
+import profileAvatar from "../../../../../public/assets/images/profile/profile-avater.png";
+
+const UserDashboardCart = () => {
+  const { setNotificationCount } = useGlobalContext();
+  const userInfo = useAppSelector(currentLoginUserInfo);
+
+  const { currentData, isLoading, isError } = useDashboardSummaryQuery(
+    userInfo?._id,
+    {
+      skip: !userInfo?._id,
+    }
+  );
+  const {
+    amountAlreadyWithdrawn = "0",
+    pendingWithdrawalAmount = "0",
+    remainingWithdrawableAmount = "0",
+    totalDepositAmount = 0,
+    totalDipositWithProfitAmount = "0",
+    totalPendingDepositAmount = "0",
+    totalProfitAmount = "0",
+    totalDepositTimeCount = "0",
+  } = currentData?.data || {};
+
+
+  useEffect(() => {
+    if (currentData?.data?.newNotification) {
+      setNotificationCount(currentData?.data?.newNotification as number);
+    }
+  }, [currentData, setNotificationCount]);
+
+  // Handle error state for the query
+  if (isError) {
+    return <div className="error-message">Error loading dashboard summary. Please try again later.</div>;
+  }
+
+  return (
+    <>
+      {isLoading ? (
+        <div className="col-xl-12">
+          <div
+            className="d-flex justify-content-center align-items-center"
+            style={{ height: "100vh" }}
+          >
+            <div className="spinner-border text-warning" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="col-xxl-12">
+          <div className="rock-dashboard-card card-small">
+            <div className="user-title">
+              <span className="rock-profile-avater avater-dashboard">
+                <div className="thumb-wrapper">
+                  <div className="thumb thumb-dashboard">
+                    <Image
+                      src={userInfo?.image ? userInfo?.image : profileAvatar}
+                      width={40}
+                      height={40}
+                      alt="profile-avater"
+                    />
+                  </div>
+                </div>
+              </span>
+              <span>
+                {userInfo?.firstName} {userInfo?.lastName}
+              </span>
+            </div>
+            <div className="user-info">
+              <p className="user-email">{userInfo?.email}</p>
+              <p className="user-country">{userInfo?.country}</p>
+            </div>
+          </div>
+          <div className="rock-desktop-screen-show">
+            <div className="rock-dashboard-grid">
+              <div className="rock-account-card-wrapper">
+                <h3 className="title">Account Balance</h3>
+                <div className="rock-account-card-main">
+                  <div className="rock-account-card">
+                    <div className="content-inner">
+                      <div className="card-content">
+                        <h4 className="title">${totalDepositAmount}</h4>
+                        <div className="info">
+                          <span className="info-icon">
+                            <MoneyBag />
+                          </span>
+                          <h5 className="info-text">Deposit Balance</h5>
+                        </div>
+                      </div>
+                      <div className="card-content">
+                        <h4 className="title">${remainingWithdrawableAmount}</h4>
+                        <div className="info">
+                          <span className="info-icon">
+                            <DollarBagBlack />
+                          </span>
+                          <h5 className="info-text">Withdrawable Balance</h5>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="card-shape">
+                      <Image
+                        src={cardShape}
+                        priority
+                        style={{ width: "100%", height: "auto" }}
+                        alt=""
+                      />
+                    </div>
+                  </div>
+                  <div className="rock-account-btn">
+                    <Link className="site-btn gradient-btn" href="/add-deposit">
+                      <span>
+                        <DepositWhiteIcon />
+                      </span>{" "}
+                      Deposit
+                    </Link>
+                    <Link
+                      className="site-btn outline-opcity-btn"
+                      href="/add-withdraw"
+                    >
+                      <span>
+                        <WithdrawIconWhite />
+                      </span>{" "}
+                      Withdraw Now
+                    </Link>
+                  </div>
+                  <div className="account-bg-shape">
+                    <Image
+                      src={accBalance}
+                      priority
+                      style={{ width: "100%", height: "auto" }}
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="rock-single-card-grid-user">
+                <div className="rock-single-card">
+                  <div className="icon">
+                    <span>
+                      <TransectionIcon />
+                    </span>
+                  </div>
+                  <div className="content">
+                    <h3 className="title">
+                      ${setLocaleString(totalDipositWithProfitAmount)}
+                    </h3>
+                    <p className="description">Deposit With Profit</p>
+                  </div>
+                </div>
+                <div className="rock-single-card">
+                  <div className="icon">
+                    <span>
+                      <DollarBagWhite />
+                    </span>
+                  </div>
+                  <div className="content">
+                    <h3 className="title">
+                      <span>$</span>
+                      {setLocaleString(totalProfitAmount)}
+                    </h3>
+                    <p className="description">Total Profit</p>
+                  </div>
+                </div>
+                <div className="rock-single-card">
+                  <div className="icon">
+                    <span>
+                      <WithdrawIconWhite />
+                    </span>
+                  </div>
+                  <div className="content">
+                    <h3 className="title">
+                      <span>$</span>
+                      {setLocaleString(amountAlreadyWithdrawn)}
+                    </h3>
+                    <p className="description">Total Withdraw</p>
+                  </div>
+                </div>
+                <div className="rock-single-card">
+                  <div className="icon">
+                    <span>
+                      <PendingWithdrawWhite />
+                    </span>
+                  </div>
+                  <div className="content">
+                    <h3 className="title">
+                      <span>$</span>
+                      {setLocaleString(pendingWithdrawalAmount)}
+                    </h3>
+                    <p className="description">Pending Withdraw</p>
+                  </div>
+                </div>
+                <div className="rock-single-card">
+                  <div className="icon">
+                    <span>
+                      <PendingDepositWhite />
+                    </span>
+                  </div>
+                  <div className="content">
+                    <h3 className="title">
+                      <span>$</span>
+                      {setLocaleString(totalPendingDepositAmount)}
+                    </h3>
+                    <p className="description">Pending Deposit</p>
+                  </div>
+                </div>
+                <div className="rock-single-card">
+                  <div className="icon">
+                    <span>
+                      <DepositCountWhite />
+                    </span>
+                  </div>
+                  <div className="content">
+                    <h3 className="title">
+                      {totalDepositTimeCount}{" "}
+                      {totalDepositTimeCount > 1 ? "Times" : "Time"}
+                    </h3>
+                    <p className="description">Deposit Time</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default UserDashboardCart;

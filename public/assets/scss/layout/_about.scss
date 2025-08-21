@@ -1,0 +1,39 @@
+
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* About style
+/*----------------------------------------*/
+
+.rock-about-thumb-wrap {
+    position: relative;
+    margin-right: 50px;
+    @media #{$xs,$sm,$md,$lg,$xl} {
+        margin-right: 0;
+    }
+    .card-text {
+        p {
+            position: absolute;
+            left: 0;
+            bottom: 40px;
+            padding: 10px 20px;
+            background: #ffc300;
+            color: #001219;
+            font-size: 22px;
+            @media #{$xs,$sm,$md} {
+                font-size: 18px;
+            }
+            @media #{$xxs} {
+                font-size: 14px;
+            }
+        }
+    }
+    .shape-one {
+        position: absolute;
+        left: -21%;
+        top: 0%;
+        animation: moveShape 6s infinite alternate, fadeIn 3s ease-in-out forwards;
+        filter: blur(4.5px);
+        z-index: -1;
+    }
+}

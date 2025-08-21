@@ -1,0 +1,84 @@
+@use '../utils' as *;
+
+/*----------------------------------------
+   Basic pagination
+-----------------------------------------*/
+.pagination-wrapper {
+	margin-top: 20px;
+}
+
+.rock-pagination {
+	ul {
+		@include flexbox();
+		align-items: center;
+		gap: 5px;
+		flex-wrap: wrap;
+
+		@media #{$xs,$sm,$md} {
+			justify-content: flex-start;
+		}
+
+		li {
+			list-style: none;
+
+			&:first-child,
+			&:last-child {
+				button {
+					border-color: transparent;
+				}
+			}
+
+			button {
+				width: 38px;
+				height: 38px;
+				@include inline-flex();
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				right: 0;
+				top: 50%;
+				font-weight: 500;
+				font-size: 14px;
+				border: 1px solid rgba($white, $alpha: 0.8);
+				@include border-radius(6px);
+				background-color: rgba($white, $alpha: 0.08);
+				color: var(--td-white);
+
+				i {
+					font-weight: 500;
+				}
+			}
+
+			.current {
+				width: 45px;
+				height: 45px;
+				@include inline-flex();
+				align-items: center;
+				justify-content: center;
+				position: relative;
+				right: 0;
+				top: 50%;
+				font-weight: 500;
+				font-size: 16px;
+				background-color: rgba($white, $alpha: 0.08);
+				color: var(--td-white);
+				border-color: rgba($white, $alpha: 0.03);
+			}
+		}
+	}
+}
+
+button.pagination-button {
+	border: 1px solid #ffffff61;
+	padding: 5px 13px;
+	border-radius: 5px;
+	color: white;
+
+	&:hover {
+		background: linear-gradient(135deg, var(--td-primary) 0%, var(--td-tertiary) 100%);
+	}
+
+	&.active {
+		background: linear-gradient(135deg, var(--td-primary) 0%, var(--td-tertiary) 100%);
+	}
+}

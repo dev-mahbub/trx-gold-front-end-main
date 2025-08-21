@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,400;0,500;0,600;0,700;1,100&display=swap');
+/* 403 page style */
+.page-403-img {
+    width: 400px;
+    margin: auto;
+    margin-bottom: 25px;
+  }
+  
+  .page-403-img img {
+    width: 100%;
+  }
+  
+  .page-403-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .page-403-content h2 {
+    font-size: 40px;
+    text-transform: uppercase;
+    margin: 0 0 16px 0;
+  }
+  
+  .page-403-content p {
+    font-size: 30px;
+    text-transform: capitalize;
+    margin: 0;
+    margin-bottom: 40px;
+  }
+  .page-403-content {
+    margin-top: -20px;
+  }
+
+  .pagination button {
+    margin: 0 5px;
+    padding: 8px 12px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+  }
+  .pagination .active {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .toast-gradient {
+    background: linear-gradient(135deg, var(--td-primary) 0%, var(--td-tertiary) 100%);
+    color: #ffffff; 
+    font-size: 16px;
+}

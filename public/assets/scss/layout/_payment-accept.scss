@@ -1,0 +1,15 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/* payment accept style
+/*----------------------------------------*/
+.rock-payment-accept-section {
+  .swiper-wrapper {
+    transition-timing-function: linear;
+  }
+}
+.rock-payment-thumb {
+  img {
+    opacity: 0.5;
+  }
+}
